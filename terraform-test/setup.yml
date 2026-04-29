@@ -1,0 +1,14 @@
+---
+- name: My first config
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Create a directory
+      file:
+        path: ~/ansible_magic
+        state: directory
+
+    - name: Create a welcome file
+      copy:
+        content: "Ansible was here!"
+        dest: ~/ansible_magic/welcome.txt
